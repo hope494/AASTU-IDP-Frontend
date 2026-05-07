@@ -1,17 +1,19 @@
 import { createBrowserRouter } from "react-router";
-import { StudentLayout } from "./components/layouts/StudentLayout";
-import { LecturerLayout } from "./components/layouts/LecturerLayout";
-import { StudentDashboard } from "./components/student/StudentDashboard";
-import { AITutor } from "./components/student/AITutor";
-import { InteractiveLearning } from "./components/student/InteractiveLearning";
-import { ExamSimulation } from "./components/student/ExamSimulation";
-import { StudentAnalytics } from "./components/student/StudentAnalytics";
-import { Discussion } from "./components/student/Discussion";
-import { LecturerDashboard } from "./components/lecturer/LecturerDashboard";
-import { ContentUpload } from "./components/lecturer/ContentUpload";
-import { LecturerAnalytics } from "./components/lecturer/LecturerAnalytics";
-import { Communication } from "./components/lecturer/Communication";
-import { RoleSelector } from "./components/RoleSelector";
+import { lazy } from "react";
+
+const RoleSelector = lazy(() => import("./components/RoleSelector").then((m) => ({ default: m.RoleSelector })));
+const StudentLayout = lazy(() => import("./components/layouts/StudentLayout").then((m) => ({ default: m.StudentLayout })));
+const LecturerLayout = lazy(() => import("./components/layouts/LecturerLayout").then((m) => ({ default: m.LecturerLayout })));
+const StudentDashboard = lazy(() => import("./components/student/StudentDashboard").then((m) => ({ default: m.StudentDashboard })));
+const AITutor = lazy(() => import("./components/student/AITutor").then((m) => ({ default: m.AITutor })));
+const InteractiveLearning = lazy(() => import("./components/student/InteractiveLearning").then((m) => ({ default: m.InteractiveLearning })));
+const ExamSimulation = lazy(() => import("./components/student/ExamSimulation").then((m) => ({ default: m.ExamSimulation })));
+const StudentAnalytics = lazy(() => import("./components/student/StudentAnalytics").then((m) => ({ default: m.StudentAnalytics })));
+const Discussion = lazy(() => import("./components/student/Discussion").then((m) => ({ default: m.Discussion })));
+const LecturerDashboard = lazy(() => import("./components/lecturer/LecturerDashboard").then((m) => ({ default: m.LecturerDashboard })));
+const ContentUpload = lazy(() => import("./components/lecturer/ContentUpload").then((m) => ({ default: m.ContentUpload })));
+const LecturerAnalytics = lazy(() => import("./components/lecturer/LecturerAnalytics").then((m) => ({ default: m.LecturerAnalytics })));
+const Communication = lazy(() => import("./components/lecturer/Communication").then((m) => ({ default: m.Communication })));
 
 export const router = createBrowserRouter([
   {
